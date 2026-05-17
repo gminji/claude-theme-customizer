@@ -1,0 +1,10 @@
+# Local pipeline artifacts
+.am/
+.omc/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Claude Code Theme Customizer</title>
+  <meta name="description" content="Compose a Claude Code custom theme and download it as a JSON file." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-text">
+      <h1 data-i18n="header.title">Claude Code Theme Customizer</h1>
+      <p class="subtitle" data-i18n-html="header.subtitle">
+        Pick colors, choose a base, name your theme, and download a
+        <code>~/.claude/themes/&lt;slug&gt;.json</code> file.
+      </p>
+    </div>
+    <div class="lang-switcher" role="group" data-i18n-aria="lang.label" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="en" data-i18n="lang.en">EN</button>
+      <button type="button" class="lang-btn" data-lang="ko" data-i18n="lang.ko">KO</button>
+      <button type="button" class="lang-btn" data-lang="ja" data-i18n="lang.ja">JA</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel form-panel">
+      <div class="meta">
+        <label class="field">
+          <span class="field-label" data-i18n="form.themeName">Theme name</span>
+          <input id="theme-name" type="text" data-i18n-placeholder="form.themeNamePlaceholder" placeholder="my-theme" autocomplete="off" />
+        </label>
+
+        <fieldset class="field base-field">
+          <legend class="field-label" data-i18n="form.base">Base</legend>
+          <label class="radio">
+            <input type="radio" name="base" value="dark" checked />
+            <span data-i18n="form.base.dark">dark</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="base" value="light" />
+            <span data-i18n="form.base.light">light</span>
+          </label>
+        </fieldset>
+      </div>
+
+      <div id="groups" class="groups" data-i18n-aria="form.colorTokensAria" aria-label="Color tokens"></div>
+    </section>
+
+    <aside class="panel preview-panel">
+      <div class="preview-header">
+        <h2 data-i18n="preview.heading">Preview</h2>
+        <span id="status-pill" class="status-pill ok" aria-live="polite">0 overrides</span>
+      </div>
+      <pre id="preview" class="preview" data-i18n-aria="preview.aria" aria-label="Theme JSON preview"></pre>
+      <div class="actions">
+        <button id="download-btn" type="button" class="primary">Download my-theme.json</button>
+        <button id="copy-btn" type="button" data-i18n="action.copy">Copy JSON</button>
+        <button id="reset-all-btn" type="button" class="ghost" data-i18n="action.resetAll">Reset all</button>
+      </div>
+      <p class="hint" data-i18n-html="hint.body">
+        Save the downloaded file in <code>~/.claude/themes/</code>, then run
+        <code>/theme</code> in Claude Code and pick it from the list.
+        Requires Claude Code v2.1.118 or later.
+      </p>
+    </aside>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
